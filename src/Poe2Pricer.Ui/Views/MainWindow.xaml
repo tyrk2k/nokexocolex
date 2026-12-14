@@ -1,0 +1,368 @@
+<Window x:Class="Poe2Pricer.Ui.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:Poe2Pricer.Core;assembly=Poe2Pricer.Core"
+        xmlns:vm="clr-namespace:Poe2Pricer.Ui.ViewModels"
+        xmlns:views="clr-namespace:Poe2Pricer.Ui.Views"
+        Title="nokéxocolex"
+        SizeToContent="WidthAndHeight" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <!-- The Windows title bar is gone, the window draws every part of itself.
+       WindowChrome, not AllowsTransparency: moving, resizing, snapping and the shadow stay the
+       system's. GlassFrameThickness 0,0,0,1 instead of 0 keeps the shadow. -->
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="58" GlassFrameThickness="0,0,0,1" CornerRadius="0" ResizeBorderThickness="5" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Poe2Pricer.Ui;component/Themes/Theme.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+
+      <views:Not x:Key="Not"/>
+      <BooleanToVisibilityConverter x:Key="Visible"/>
+
+      <!-- "Copy" with the right mouse button on the status line and on a warning: the whole
+           text, also where the line shows only its beginning. -->
+      <ContextMenu x:Key="CopyMenu">
+        <MenuItem Header="{views:Text Copy}" Click="CopyText"/>
+      </ContextMenu>
+
+      <!-- A language of the window: its flag, drawn here (Windows has no flag symbols in its
+           fonts), and its country code. English is the flag of the United Kingdom, the
+           language's home, simplified to what 24 × 12 can show. -->
+      <DataTemplate x:Key="LanguageItem"><TextBlock Text="{Binding Label}"/></DataTemplate>
+
+      <!-- Where the checkboxes of AUTO-SCAN and STARTUP begin: the row of the LEAGUE box
+           (list 230, gap 10, button) and a gap. -->
+      <GridLength x:Key="LeftColumn">380</GridLength>
+
+    </ResourceDictionary>
+  </Window.Resources>
+  <Window.Background>
+    <StaticResource ResourceKey="Back"/>
+  </Window.Background>
+  <Window.Foreground>
+    <StaticResource ResourceKey="Text"/>
+  </Window.Foreground>
+
+  <!-- The title bar stands in the content, not in a template of the window: so it is part of
+       the picture the window is compared by (WindowPicture). -->
+  <Grid x:Name="frame">
+  <Border BorderBrush="{StaticResource LineLight}" BorderThickness="1">
+  <DockPanel LastChildFill="True">
+    <!-- Title bar: symbol, name, below it the subtitle; at the right minimize and close.
+         58 high: lower, symbol and two lines of text stand only 5 to 7 from the upper edge
+         and look stuck to it. -->
+    <DockPanel DockPanel.Dock="Top" Height="58" Margin="18,0,14,0">
+      <Button DockPanel.Dock="Right" Style="{StaticResource ChromeButton}" Command="{x:Static SystemCommands.CloseWindowCommand}" ToolTip="{views:Text TipClose}">
+        <Path Data="M0,0 L10,10 M10,0 L0,10" StrokeThickness="1" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+      </Button>
+      <Button DockPanel.Dock="Right" Style="{StaticResource ChromeButton}" Command="{x:Static SystemCommands.MinimizeWindowCommand}" ToolTip="{views:Text TipMinimize}">
+        <Path Data="M0,0 L10,0" StrokeThickness="1" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+      </Button>
+      <Image x:Name="titleIcon" DockPanel.Dock="Left" Width="36" Height="36" Margin="0,0,10,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <StackPanel VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="nokéxocolex" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
+          <!-- The version is a link to the changelog on github.com (E6): a click opens the browser. It
+               lies in the caption area (WindowChrome), which takes every click for dragging unless
+               the element is marked hit-test visible — without the mark, no click and no tooltip. -->
+          <TextBlock FontSize="10.5" Margin="8,0,0,2" VerticalAlignment="Bottom" WindowChrome.IsHitTestVisibleInChrome="True"><Run Text="{Binding Version, Mode=OneWay}"/></TextBlock>
+        </StackPanel>
+        <TextBlock Text="{views:Text Subtitle}" FontSize="10.5" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+    </DockPanel>
+
+  <DockPanel Margin="18,4,18,18" LastChildFill="True">
+    <!-- The foot: "Exit" at the left, the main action at the right, between them the
+         status line at their height, so that the lower edge is not left empty. Two lines at
+         most; the whole text is its tooltip. -->
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0" LastChildFill="True">
+      <Button DockPanel.Dock="Left" Content="{views:Text Exit}" Command="{Binding QuitCommand}" Style="{StaticResource PlainButton}" Margin="0"/>
+      <!-- The guide shipped with the program, in the browser. -->
+      <Button DockPanel.Dock="Left" Content="{views:Text Help}" Click="OpenGuide" Style="{StaticResource PlainButton}" Margin="10,0,0,0"/>
+      <Button DockPanel.Dock="Right" Content="{views:Text Save}" Command="{Binding Settings.SaveCommand}" Style="{StaticResource SaveButton}"/>
+      <!-- A dot in the colour of what the line says: green — loaded, saved; red — an error or
+           a refused input, then the text is red too; grey otherwise. -->
+      <DockPanel Margin="14,0,14,0" VerticalAlignment="Center" LastChildFill="True">
+        <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center">
+          <Ellipse.Style>
+            <Style TargetType="Ellipse">
+              <Setter Property="Fill" Value="{StaticResource Muted}"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding StatusKind}" Value="{x:Static core:StatusKind.Ok}">
+                  <Setter Property="Fill" Value="{StaticResource Ok}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding StatusKind}" Value="{x:Static core:StatusKind.Error}">
+                  <Setter Property="Fill" Value="{StaticResource Warning}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="">
+                  <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Ellipse.Style>
+        </Ellipse>
+        <Grid>
+          <TextBlock x:Name="status" Text="{Binding Status}" ToolTip="{Binding Status}" ContextMenu="{StaticResource CopyMenu}" VerticalAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="35">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding StatusKind}" Value="{x:Static core:StatusKind.Error}">
+                    <Setter Property="Foreground" Value="{StaticResource Warning}"/>
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding Status}" Value="">
+                    <Setter Property="ContextMenuService.IsEnabled" Value="False"/>
+                  </DataTrigger>
+                  <!-- A line that leads somewhere is the link below instead. -->
+                  <DataTrigger Binding="{Binding StatusClickable}" Value="False">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <TextBlock x:Name="statusLink" ToolTip="{Binding Status}" VerticalAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="35">
+            <Hyperlink Foreground="{StaticResource Accent}" Click="StatusClicked"><Run Text="{Binding Status, Mode=OneWay}"/></Hyperlink>
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding StatusClickable}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+        </Grid>
+      </DockPanel>
+    </DockPanel>
+
+    <!-- Lines that last (MainViewModel.Warn), one each, above the foot; nothing stands here
+         without one. A warning is red as every warning, the sign before it tells it from an
+         error of the status line. A hint (Lasting.Hint) is no fault: brass, with the "i" of
+         the window's info signs and a "✕" at the right that closes it until the next version
+         (issue #1). -->
+    <views:NoWider x:Name="warnings" DockPanel.Dock="Bottom">
+    <ItemsControl ItemsSource="{Binding Warnings}" Focusable="False">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <DockPanel Margin="0,10,0,0" LastChildFill="True">
+            <Grid DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Top">
+              <TextBlock x:Name="sign" Text="⚠" Foreground="{StaticResource Warning}"/>
+              <ContentControl x:Name="info" Style="{StaticResource InfoIcon}" Margin="0,1,0,0" VerticalAlignment="Top" Focusable="False" IsTabStop="False" Foreground="{StaticResource Accent}" Visibility="Collapsed"/>
+            </Grid>
+            <Button x:Name="close" DockPanel.Dock="Right" Style="{StaticResource HintClose}" Margin="8,0,0,0" VerticalAlignment="Top" Visibility="Collapsed"
+                    ToolTip="{views:Text TipCloseHint}" Command="{Binding DataContext.CloseHintCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding Cause}"/>
+            <TextBlock x:Name="line" Text="{Binding Text}" ToolTip="{Binding Text}" ContextMenu="{StaticResource CopyMenu}" Foreground="{StaticResource Warning}" TextWrapping="Wrap"/>
+          </DockPanel>
+          <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Hint}" Value="True">
+              <Setter TargetName="sign" Property="Visibility" Value="Collapsed"/>
+              <Setter TargetName="info" Property="Visibility" Value="Visible"/>
+              <Setter TargetName="close" Property="Visibility" Value="Visible"/>
+              <Setter TargetName="line" Property="Foreground" Value="{StaticResource Accent}"/>
+            </DataTrigger>
+          </DataTemplate.Triggers>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    </views:NoWider>
+
+    <!-- The tabs, and at their height at the right the language of the window: flag and
+         country code; choosing one counts at once. -->
+    <Grid>
+    <ComboBox Panel.ZIndex="1" HorizontalAlignment="Right" VerticalAlignment="Top" Width="78" MinHeight="24" Margin="0,2,0,0"
+              ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" ToolTip="{views:Text LanguageTip}" ItemTemplate="{StaticResource LanguageItem}"/>
+    <TabControl x:Name="tabs" Background="{StaticResource Back}" BorderBrush="{StaticResource Line}" Padding="10,0,10,0">
+      <TabItem Header="{views:Text TabSettings}" Style="{StaticResource Tab}">
+        <!-- Rolls when the screen is lower than the tab (1920×1080 at 150 %: 672 of the 706
+             the window wants); with room enough there is no bar and nothing differs. -->
+        <ScrollViewer x:Name="generalScroll" Margin="-1,0,-1,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" FocusVisualStyle="{x:Null}">
+        <!-- A pixel of room at either side: the roll area cuts at its edge, and the corner
+             fittings of the boxes lie on it. -->
+        <StackPanel x:Name="general" Margin="1,10,1,0" DataContext="{Binding Settings}">
+          <!-- One floor for everything: items from rituals and remnants are worth the same.
+               Remnant rows compare the value of the whole row. -->
+          <GroupBox Header="{views:Text GroupDisplay}" Style="{StaticResource Section}">
+            <!-- The league (no label before the list: the list says it), the unit and the floor
+                 left, one under the other; right, in the column of the switches, how the game is
+                 read and where trade-site prices come from (22.10.2026: the league's own box
+                 gave way to the capture switch). -->
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{StaticResource LeftColumn}"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+              </Grid.RowDefinitions>
+              <!-- The league as a row like the two below it (caption, list in the field column,
+                   the refresh as the small arrow where the info marks stand), 23.10.2026. -->
+              <StackPanel Grid.Row="0" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text League}" Style="{StaticResource RowCaption}"/>
+                <ComboBox Width="158" ItemsSource="{Binding Leagues}" SelectedItem="{Binding League}"/>
+                <Button Style="{StaticResource RowRefresh}" Margin="6,0,0,0" ToolTip="{views:Text RefreshPrices}" Command="{Binding ReloadPricesCommand}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="0" Grid.Column="1" Style="{StaticResource Row}">
+                <CheckBox Content="{views:Text CaptureGameWindow}" IsChecked="{Binding CaptureGameWindow}" Style="{StaticResource Check}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipCaptureGameWindow}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text PricesIn}" Style="{StaticResource RowCaption}"/>
+                <ComboBox Width="158" ItemsSource="{Binding PriceUnits}" SelectedItem="{Binding PriceUnit}"/>
+                <ContentControl Style="{StaticResource InfoIcon}"
+                                ToolTip="{views:Text TipPriceUnit}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="2" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text HidePricesBelow}" Style="{StaticResource RowCaption}"/>
+                <TextBox Width="70" Text="{Binding Floor, UpdateSourceTrigger=PropertyChanged}" views:Field.Invalid="{Binding FloorInvalid}" Style="{StaticResource Input}"/>
+                <ComboBox Width="80" Margin="8,0,0,0" ItemsSource="{Binding Units}" SelectedItem="{Binding Unit}"/>
+                <ContentControl Style="{StaticResource InfoIcon}"
+                                ToolTip="{views:Text TipFloor}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="1" Style="{StaticResource Row}">
+                <CheckBox Content="{views:Text LiveTradePrice}" IsChecked="{Binding LiveTradePrice}" Style="{StaticResource Check}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipLiveTradePrice}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="2" Grid.Column="1" Style="{StaticResource Row}">
+                <CheckBox Content="{views:Text TradeInPerson}" IsChecked="{Binding TradeInPerson}" Style="{StaticResource Check}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipTradeInPerson}"/>
+              </StackPanel>
+            </Grid>
+          </GroupBox>
+
+          <!-- The three keys one under the other; right, in the column of the switches, the
+               extended diagnostics beside the diagnostics key they belong to (off by default). -->
+          <GroupBox Header="{views:Text GroupHotkeys}" Style="{StaticResource Section}">
+            <StackPanel>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{StaticResource LeftColumn}"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+              </Grid.RowDefinitions>
+              <StackPanel Grid.Row="0" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text ToggleOverlay}" Style="{StaticResource RowCaption}"/>
+                <views:KeyBox Width="158" Text="{Binding ToggleKey, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Input}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipHotkey}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text SaveDiagnostics}" Style="{StaticResource RowCaption}"/>
+                <views:KeyBox Width="158" Text="{Binding DiagnoseKey, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Input}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipHotkey}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="2" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text ExactPriceKey}" Style="{StaticResource RowCaption}"/>
+                <views:KeyBox Width="158" Text="{Binding ExactKey, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Input}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipExactPriceKey}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="1" Style="{StaticResource Row}">
+                <CheckBox Content="{views:Text ExtendedDiagnostics}" IsChecked="{Binding ExtendedDiagnostics}" Style="{StaticResource Check}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipExtendedDiagnostics}"/>
+              </StackPanel>
+            </Grid>
+            <TextBlock Text="{views:Text RemnantQuickStart}" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,8,0,0"/>
+            </StackPanel>
+          </GroupBox>
+
+          <TextBlock Style="{StaticResource Hint}" HorizontalAlignment="Left" Text="{views:Text CloseHint}"/>
+        </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Runes: the 33 runes of the remnant list with the class the player gives each
+           (RunesViewModel); the class colours the bar under the propagated rune in the list. -->
+      <TabItem Header="{views:Text TabRunes}" Style="{StaticResource Tab}">
+        <DockPanel x:Name="runes" Margin="0,10,0,10" LastChildFill="True" DataContext="{Binding Runes}">
+          <GroupBox Header="{views:Text GroupRunes}" Style="{StaticResource Box}">
+            <DockPanel LastChildFill="True">
+              <StackPanel DockPanel.Dock="Top">
+                <!-- The right margin is the width of the scroll bar beside the rows. -->
+                <Grid Height="20" Margin="0,0,10,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="36"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="5*"/>
+                    <ColumnDefinition Width="120"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="1" Text="{views:Text ColumnRune}" Style="{StaticResource Small}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Text="{views:Text ColumnEffect}" Style="{StaticResource Small}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="3" Text="{views:Text ColumnClass}" Style="{StaticResource Small}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                </Grid>
+              </StackPanel>
+              <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap" Text="{views:Text RunesHint}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                  <Button Content="{views:Text ResetRunes}" Command="{Binding ResetCommand}" Style="{StaticResource PlainButton}" Width="NaN"/>
+                  <Button Content="{views:Text ResetChain}" Command="{Binding ResetChainCommand}" Style="{StaticResource PlainButton}" Width="NaN" Margin="10,0,0,0"/>
+                </StackPanel>
+              </StackPanel>
+              <ScrollViewer x:Name="runeScroll" VerticalScrollBarVisibility="Visible" Margin="0,4,0,0" Focusable="False" FocusVisualStyle="{x:Null}">
+                <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:RuneRowViewModel}">
+                      <!-- The row's ground in the class colour, faint; the picture as the list
+                           draws it, name and effect as the game words them. -->
+                      <Border Background="{Binding Ground}" CornerRadius="0" Margin="0,1,0,1" Padding="2,0,2,0">
+                        <Grid Height="30">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="5*"/>
+                            <ColumnDefinition Width="120"/>
+                          </Grid.ColumnDefinitions>
+                          <!-- The rune on parchment, as in the game: dark strokes on nothing
+                               would vanish on the window's ground. -->
+                          <Border Grid.Column="0" Width="28" Height="28" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="0" Background="#E1D2AF">
+                            <Image Source="{Binding Icon}" Width="24" Height="24" RenderOptions.BitmapScalingMode="HighQuality"/>
+                          </Border>
+                          <TextBlock Grid.Column="1" Text="{Binding Name}" ToolTip="{Binding Name}" Foreground="{StaticResource Text}" Style="{StaticResource RumourLabel}"/>
+                          <TextBlock Grid.Column="2" Text="{Binding Effect}" ToolTip="{Binding Effect}" Foreground="{StaticResource Muted}" Style="{StaticResource RumourLabel}"/>
+                          <ComboBox Grid.Column="3" Width="110" MinHeight="24" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                    ItemsSource="{Binding Choices}" SelectedItem="{Binding Choice}"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </DockPanel>
+          </GroupBox>
+        </DockPanel>
+      </TabItem>
+
+    </TabControl>
+    </Grid>
+  </DockPanel>
+  </DockPanel>
+  </Border>
+    <!-- Corner fittings of the window: plain above, where symbol and buttons stand, full
+         below. -->
+    <Path Style="{StaticResource CornerTitlePath}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+    <Path Style="{StaticResource CornerTitlePath}" HorizontalAlignment="Right" VerticalAlignment="Top">
+      <Path.RenderTransform>
+        <ScaleTransform ScaleX="-1"/>
+      </Path.RenderTransform>
+    </Path>
+    <Path Style="{StaticResource CornerLargePath}" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+      <Path.RenderTransform>
+        <ScaleTransform ScaleY="-1"/>
+      </Path.RenderTransform>
+    </Path>
+    <Path Style="{StaticResource CornerLargePath}" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+      <Path.RenderTransform>
+        <ScaleTransform ScaleX="-1" ScaleY="-1"/>
+      </Path.RenderTransform>
+    </Path>
+  </Grid>
+</Window>

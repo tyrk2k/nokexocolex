@@ -1,0 +1,9 @@
+bin/
+obj/
+work/
+*.user
+.vs/
+ref/
+sicherung/
+release/
+__pycache__/

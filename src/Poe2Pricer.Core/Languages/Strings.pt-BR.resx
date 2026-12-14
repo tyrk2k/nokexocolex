@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Subtitle" xml:space="preserve">
+    <value>Preços do poe.ninja · Ritual · Expedition · Rumours · Stash · Waystones · Tablets</value>
+  </data>
+  <data name="TipClose" xml:space="preserve">
+    <value>Fechar para a bandeja</value>
+  </data>
+  <data name="TipMinimize" xml:space="preserve">
+    <value>Minimizar</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="TabSettings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="TabRumours" xml:space="preserve">
+    <value>Rumores</value>
+  </data>
+  <data name="League" xml:space="preserve">
+    <value>Liga</value>
+  </data>
+  <data name="GroupDisplay" xml:space="preserve">
+    <value>PREÇOS E EXIBIÇÃO</value>
+  </data>
+  <data name="GroupHotkeys" xml:space="preserve">
+    <value>ATALHOS</value>
+  </data>
+  <data name="GroupAutoScan" xml:space="preserve">
+    <value>LEITURA AUTOMÁTICA</value>
+  </data>
+  <data name="GroupStartup" xml:space="preserve">
+    <value>INICIALIZAÇÃO</value>
+  </data>
+  <data name="RefreshPrices" xml:space="preserve">
+    <value>Atualizar preços</value>
+  </data>
+  <data name="HidePricesBelow" xml:space="preserve">
+    <value>Ocultar preços abaixo de</value>
+  </data>
+  <data name="PricesIn" xml:space="preserve">
+    <value>Moeda de exibição</value>
+  </data>
+  <data name="TipPriceUnit" xml:space="preserve">
+    <value>Moeda dos preços abaixo de um Divine Orb.</value>
+  </data>
+  <data name="ExtendedDiagnostics" xml:space="preserve">
+    <value>Diagnóstico detalhado</value>
+  </data>
+  <data name="TipExtendedDiagnostics" xml:space="preserve">
+    <value>Registra detalhes adicionais do reconhecimento para diagnóstico.</value>
+  </data>
+  <data name="ToggleOverlay" xml:space="preserve">
+    <value>Mostrar ou ocultar preços</value>
+  </data>
+  <data name="SaveDiagnostics" xml:space="preserve">
+    <value>Salvar diagnóstico</value>
+  </data>
+  <data name="SwitchRitual" xml:space="preserve">
+    <value>Ritual (Favours)</value>
+  </data>
+  <data name="SwitchStash" xml:space="preserve">
+    <value>Stash</value>
+  </data>
+  <data name="ScanIntervalIdle" xml:space="preserve">
+    <value>Intervalo com painel fechado</value>
+  </data>
+  <data name="ScanIntervalOpen" xml:space="preserve">
+    <value>Intervalo com painel aberto</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Iniciar com o Windows</value>
+  </data>
+  <data name="CloseHint" xml:space="preserve">
+    <value>Fechar a janela minimiza para a bandeja. Use Sair para encerrar.</value>
+  </data>
+  <data name="TipFloor" xml:space="preserve">
+    <value>Os preços abaixo deste valor ficam ocultos.</value>
+  </data>
+  <data name="TipHotkey" xml:space="preserve">
+    <value>Pressione a combinação desejada.</value>
+  </data>
+  <data name="TipAutoScan" xml:space="preserve">
+    <value>Selecione as telas que o overlay deve reconhecer automaticamente. Alt+F continua disponível.</value>
+  </data>
+  <data name="TipStartWithWindows" xml:space="preserve">
+    <value>Aplica ao salvar. O app inicia na bandeja.</value>
+  </data>
+  <data name="GroupIslandRumours" xml:space="preserve">
+    <value>RUMORES DAS ILHAS</value>
+  </data>
+  <data name="ColumnRumour" xml:space="preserve">
+    <value>Rumor</value>
+  </data>
+  <data name="ColumnIsland" xml:space="preserve">
+    <value>Ilha</value>
+  </data>
+  <data name="ColumnMods" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+  <data name="ColumnTier" xml:space="preserve">
+    <value>Tier</value>
+  </data>
+  <data name="ColumnCustom" xml:space="preserve">
+    <value>Seu tier</value>
+  </data>
+  <data name="ColumnNote" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="AddCustomRow" xml:space="preserve">
+    <value>Adicionar linha</value>
+  </data>
+  <data name="GroupCommunityData" xml:space="preserve">
+    <value>DADOS DA COMUNIDADE</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Configurações salvas.</value>
+  </data>
+  <data name="GameNotFound" xml:space="preserve">
+    <value>Janela do PoE 2 não encontrada.</value>
+  </data>
+  <data name="LoadingPrices" xml:space="preserve">
+    <value>Carregando preços…</value>
+  </data>
+  <data name="GameSettingsFile" xml:space="preserve">
+    <value>Configuração do jogo</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Procurar…</value>
+  </data>
+  <data name="TipGameSettingsFile" xml:space="preserve">
+    <value>Arquivo de configuração do PoE 2, usado para consultar o idioma e o tamanho do texto.</value>
+  </data>
+  <data name="LanguageTip" xml:space="preserve">
+    <value>Idioma da interface</value>
+  </data>
+  <data name="GroupExpeditionTier" xml:space="preserve">
+    <value>TIER DE EXPEDITION</value>
+  </data>
+  <data name="TabTablets" xml:space="preserve">
+    <value>Tablets</value>
+  </data>
+  <data name="FieldUses" xml:space="preserve">
+    <value>Usos</value>
+  </data>
+  <data name="AddGroup" xml:space="preserve">
+    <value>Adicionar grupo</value>
+  </data>
+  <data name="ExactPriceKey" xml:space="preserve">
+    <value>Consultar preço exato</value>
+  </data>
+  <data name="RefreshProfilePrice" xml:space="preserve">
+    <value>Atualizar preço</value>
+  </data>
+  <data name="TradeInPerson" xml:space="preserve">
+    <value>Incluir vendedores online</value>
+  </data>
+  <data name="CaptureGameWindow" xml:space="preserve">
+    <value>Capturar só a janela do jogo</value>
+  </data>
+  <data name="TipCaptureGameWindow" xml:space="preserve">
+    <value>Captura apenas a imagem da janela do jogo quando disponível.</value>
+  </data>
+  <data name="TabWaystones" xml:space="preserve">
+    <value>Waystones</value>
+  </data>
+  <data name="GroupWaystoneSearch" xml:space="preserve">
+    <value>BUSCA NA STASH</value>
+  </data>
+  <data name="WaystoneCopy" xml:space="preserve">
+    <value>Copiar busca</value>
+  </data>
+  <data name="GroupWaystoneProfile" xml:space="preserve">
+    <value>PERFIL</value>
+  </data>
+  <data name="FieldItemRarity" xml:space="preserve">
+    <value>Raridade de itens</value>
+  </data>
+  <data name="FieldPackSize" xml:space="preserve">
+    <value>Tamanho dos grupos</value>
+  </data>
+  <data name="FieldMonsterRarity" xml:space="preserve">
+    <value>Raridade de monstros</value>
+  </data>
+  <data name="FieldEffectiveness" xml:space="preserve">
+    <value>Efetividade</value>
+  </data>
+  <data name="FieldDropChance" xml:space="preserve">
+    <value>Chance de drop</value>
+  </data>
+  <data name="FieldTier" xml:space="preserve">
+    <value>Tier</value>
+  </data>
+  <data name="FieldRevives" xml:space="preserve">
+    <value>Revives</value>
+  </data>
+  <data name="FieldTo" xml:space="preserve">
+    <value>até</value>
+  </data>
+  <data name="FieldCorrupted" xml:space="preserve">
+    <value>Corrompido</value>
+  </data>
+  <data name="WaystoneAddMod" xml:space="preserve">
+    <value>Adicionar mod</value>
+  </data>
+  <data name="WaystoneMinValue" xml:space="preserve">
+    <value>Valor mínimo</value>
+  </data>
+  <data name="WaystoneTolerance" xml:space="preserve">
+    <value>Tolerância</value>
+  </data>
+  <data name="GroupWaystoneMods" xml:space="preserve">
+    <value>MODS DA WAYSTONE</value>
+  </data>
+  <data name="GroupProperties" xml:space="preserve">
+    <value>PROPRIEDADES</value>
+  </data>
+  <data name="LiveTradePrice" xml:space="preserve">
+    <value>Preço ao vivo do trade</value>
+  </data>
+  <data name="NoticeTitle" xml:space="preserve">
+    <value>ANTES DE ABRIR</value>
+  </data>
+  <data name="NoticeRun" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="NoticeQuit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="SwitchRumours" xml:space="preserve">
+    <value>Expedition (Rumours)</value>
+  </data>
+  <data name="SwitchRemnant" xml:space="preserve">
+    <value>Expedition (Remnant)</value>
+  </data>
+  <data name="TabRunes" xml:space="preserve">
+    <value>Runas</value>
+  </data>
+  <data name="GroupRunes" xml:space="preserve">
+    <value>RUNAS DE EXPEDITION</value>
+  </data>
+  <data name="ColumnRune" xml:space="preserve">
+    <value>Runa</value>
+  </data>
+  <data name="ColumnEffect" xml:space="preserve">
+    <value>Efeito</value>
+  </data>
+  <data name="ColumnClass" xml:space="preserve">
+    <value>Classe</value>
+  </data>
+  <data name="ResetRunes" xml:space="preserve">
+    <value>Restaurar runas</value>
+  </data>
+  <data name="ResetChain" xml:space="preserve">
+    <value>Reiniciar sequência</value>
+  </data>
+  <data name="RemnantQuickStart" xml:space="preserve">
+    <value>Abra Runeshape Combinations no jogo e use o atalho do overlay para consultar os preços. Pressione de novo para parar.</value>
+  </data>
+</root>
